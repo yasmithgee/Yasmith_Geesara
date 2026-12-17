@@ -2036,6 +2036,20 @@
                     if (s.promoTitle) PROMO_CONFIG.title = s.promoTitle;
                     if (s.promoSubtitle) PROMO_CONFIG.subtitle = s.promoSubtitle;
                 }
+                if (s.promoEnabled !== undefined) {
+                    PROMO_CONFIG.enabled = (s.promoEnabled === "true");
+                    if (s.promoImg) PROMO_CONFIG.imageUrl = s.promoImg;
+                    if (s.promoTitle) PROMO_CONFIG.title = s.promoTitle;
+                    if (s.promoSubtitle) PROMO_CONFIG.subtitle = s.promoSubtitle;
+                }
+
+                if (typeof setSnowfallState === 'function') {
+                    setSnowfallState(s.snowEnabled === "true");
+                }
+
+                if (s.ny2027Enabled === "true" && typeof startNewYear2027 === 'function') {
+                    startNewYear2027();
+                }
 
                 if (s.snowEnabled !== undefined && typeof setSnowfallState === 'function') {
                     setSnowfallState(s.snowEnabled !== "false");
@@ -2112,7 +2126,7 @@
       let snowWidth = snowCanvas.width = window.innerWidth;
       let snowHeight = snowCanvas.height = window.innerHeight;
       let snowAnimId = null;
-      let snowActive = true;
+      let snowActive = false; // Default OFF (Admin එකෙන් Enable කළොත් විතරක් ON වෙයි)
 
       window.addEventListener('resize', () => {
         snowWidth = snowCanvas.width = window.innerWidth;
@@ -2174,7 +2188,7 @@
         }
       }
 
-      drawSnow();
+      setSnowfallState(false);
     </script>
 
     <!-- ========================================== -->
