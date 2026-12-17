@@ -22,7 +22,6 @@
         body { background-color: #09090b; color: #f4f4f5; }
         .glass-card { background: #121216; border: 1px solid rgba(255, 255, 255, 0.08); }
 
-        /* Zig-zag bottom receipt edge (works on screen & html2canvas PDF) */
         .receipt-zigzag {
             height: 14px;
             width: 100%;
@@ -129,7 +128,6 @@
     <!-- MAIN ADMIN STUDIO -->
     <div id="admin-app" class="hidden">
         
-        <!-- Top Navigation & Mode Switcher -->
         <header class="no-print sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
             <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
@@ -145,7 +143,6 @@
                     </div>
                 </div>
 
-                <!-- Main Studio Tabs -->
                 <div class="flex flex-wrap items-center bg-zinc-900 p-1 rounded-xl border border-zinc-800 gap-1">
                     <button id="nav-tab-billing" onclick="switchMainTab('billing')" class="px-3.5 py-2 rounded-lg bg-amber-500 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition-all">
                         <i class="fa-solid fa-file-invoice-dollar"></i>
@@ -173,15 +170,10 @@
             </div>
         </header>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 1: BILLING, QUOTATIONS & E-RECEIPTS                               -->
-        <!-- ===================================================================== -->
+        <!-- TAB 1: BILLING -->
         <div id="tab-billing">
             <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                
-                <!-- LEFT SIDE: DATA ENTRY FORM -->
                 <div class="no-print lg:col-span-5 space-y-6">
-                    
                     <div class="flex items-center justify-between gap-2">
                         <button onclick="resetNewForm()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-300">
                             + New Quotation / Bill
@@ -211,7 +203,6 @@
 
                     <div class="glass-card rounded-2xl p-5 space-y-4">
                         <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Client & Project Info</h2>
-                        
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="text-[11px] text-zinc-400 block mb-1">Doc / Invoice No.</label>
@@ -222,12 +213,10 @@
                                 <input type="date" id="doc-date" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                             </div>
                         </div>
-
                         <div>
                             <label class="text-[11px] text-zinc-400 block mb-1">Client Name / Company</label>
                             <input type="text" id="client-name" placeholder="e.g. Minchi Hotel / Keshala Priyankara" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                         </div>
-
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="text-[11px] text-zinc-400 block mb-1">Client Phone / WhatsApp</label>
@@ -247,16 +236,13 @@
                                 + Add Item
                             </button>
                         </div>
-
                         <div class="grid grid-cols-12 gap-2 px-2 text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">
                             <span class="col-span-6">Service Description</span>
                             <span class="col-span-2 text-center">Qty</span>
                             <span class="col-span-3 text-right">Price (LKR)</span>
                             <span class="col-span-1"></span>
                         </div>
-
                         <div id="items-container" class="space-y-2.5"></div>
-
                         <div class="pt-3 border-t border-zinc-800 grid grid-cols-2 gap-3">
                             <div>
                                 <label class="text-[11px] text-zinc-400 block mb-1">Discount (LKR)</label>
@@ -267,7 +253,6 @@
                                 <input type="number" id="doc-advance" value="0" min="0" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                             </div>
                         </div>
-
                         <div>
                             <label class="text-[11px] text-zinc-400 block mb-1">Notes / Payment Terms</label>
                             <textarea id="doc-notes" rows="2" oninput="updatePreview()" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">50% advance required to confirm booking. Final 4K video files will be delivered via Google Drive upon full payment.</textarea>
@@ -282,18 +267,13 @@
                             <i class="fa-solid fa-file-pdf"></i> Save & Download PDF
                         </button>
                     </div>
-
                 </div>
 
-                <!-- RIGHT SIDE: LIVE DOCUMENT / E-RECEIPT PREVIEW -->
                 <div id="invoice-preview-wrapper" class="lg:col-span-7">
-                    <!-- A4 QUOTATION / FINAL INVOICE PREVIEW -->
                     <div id="invoice-paper" class="bg-white text-zinc-900 rounded-2xl p-8 sm:p-10 shadow-2xl relative overflow-hidden">
-                        
                         <div id="paid-stamp" class="hidden absolute top-36 right-10 border-4 border-emerald-600 text-emerald-600 font-display font-extrabold text-2xl px-5 py-1.5 rounded-xl uppercase tracking-widest opacity-80 transform -rotate-12 pointer-events-none">
                             PAID IN FULL
                         </div>
-
                         <div class="flex justify-between items-start border-b-2 border-zinc-200 pb-6">
                             <div class="flex items-center gap-3.5">
                                 <div class="w-16 h-16 rounded-2xl bg-white border-2 border-zinc-950 flex items-center justify-center overflow-hidden shrink-0">
@@ -338,8 +318,7 @@
                                         <th class="py-2.5 text-right w-36">Price (LKR)</th>
                                     </tr>
                                 </thead>
-                                <tbody id="prev-items-body" class="divide-y divide-zinc-200 text-xs text-zinc-800">
-                                </tbody>
+                                <tbody id="prev-items-body" class="divide-y divide-zinc-200 text-xs text-zinc-800"></tbody>
                             </table>
                         </div>
 
@@ -379,13 +358,10 @@
                                 <p class="text-[10px]">Founder — Creative on Air</p>
                             </div>
                         </div>
-
                     </div>
 
-                    <!-- E-RECEIPT VIEW (CENTERED CREATIVE ON AIR HEADER + RECEIPT + WEBSITE QR + ZIGZAG EDGE) -->
                     <div id="ereceipt-paper" class="hidden max-w-md mx-auto drop-shadow-2xl">
                         <div class="bg-white text-zinc-900 rounded-t-2xl overflow-hidden border-x border-t border-zinc-200">
-                            <!-- GREEN BACKGROUND + CENTERED CREATIVE ON AIR HEADER -->
                             <div class="bg-[#0db476] text-white px-4 pt-7 pb-6 border-b border-emerald-400/30 flex flex-col items-center text-center">
                                 <div class="w-16 h-16 rounded-2xl bg-white border-2 border-white/80 flex items-center justify-center overflow-hidden shadow-md mb-3">
                                     <img class="brand-logo-img hidden w-full h-full object-contain p-1" alt="Creative on Air Logo" referrerpolicy="no-referrer">
@@ -397,7 +373,6 @@
                                 <p class="text-[10px] text-emerald-50/95 mt-0.5 leading-tight whitespace-nowrap">+94 77 798 1690 • geesara209903@gmail.com</p>
                             </div>
 
-                            <!-- Receipt Details -->
                             <div class="p-7 space-y-6 text-xs">
                                 <div class="flex justify-between items-start gap-4">
                                     <div>
@@ -424,7 +399,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Website QR Code + Thank You Message -->
                                 <div class="pt-1 flex flex-col items-center justify-center text-center">
                                     <div id="ereceipt-qr-box" class="p-2.5 bg-white border border-zinc-200 rounded-xl inline-block"></div>
                                     <p class="text-[10px] text-zinc-500 mt-2">Scan to visit our website:</p>
@@ -437,13 +411,11 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- Serrated / Zig-Zag Bottom Receipt Edge -->
                         <div class="receipt-zigzag"></div>
                     </div>
                 </div>
             </main>
 
-            <!-- SAVED BILLING RECORDS TABLE -->
             <section class="no-print max-w-7xl mx-auto px-4 pb-16">
                 <div class="glass-card rounded-2xl p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
@@ -471,19 +443,15 @@
                                     <th class="py-3 px-3 text-center">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="records-table-body" class="divide-y divide-zinc-800/70 text-zinc-300">
-                            </tbody>
+                            <tbody id="records-table-body" class="divide-y divide-zinc-800/70 text-zinc-300"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
         </div>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 2: MANAGE WEBSITE (VIDEOS & PHOTO ALBUMS CMS)                     -->
-        <!-- ===================================================================== -->
+        <!-- TAB 2: CMS -->
         <div id="tab-cms" class="hidden max-w-7xl mx-auto px-4 py-8 space-y-10">
-            
             <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-zinc-800 pb-5">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Website Content Studio</span>
@@ -500,10 +468,7 @@
                 </div>
             </div>
 
-            <!-- TWO FORMS SIDE BY SIDE: ADD/EDIT VIDEO & ADD/EDIT PHOTO ALBUM -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                
-                <!-- 1. ADD / EDIT VIDEO FORM -->
                 <div id="video-form-card" class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-3">
@@ -522,7 +487,6 @@
 
                     <form onsubmit="submitVideoForm(event)" class="space-y-4">
                         <input type="hidden" id="cms-vid-edit-id" value="">
-
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="text-[11px] text-zinc-400 block mb-1">Dedicated Page</label>
@@ -541,17 +505,14 @@
                                 </select>
                             </div>
                         </div>
-
                         <div>
                             <label class="text-[11px] text-zinc-400 block mb-1">Video Title *</label>
                             <input type="text" id="cms-vid-title" required placeholder="e.g. Weligama Hotel Commercial Reel" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                         </div>
-
                         <div>
                             <label class="text-[11px] text-zinc-400 block mb-1">YouTube / Shorts Link *</label>
                             <input type="url" id="cms-vid-url" required placeholder="https://youtu.be/... or https://youtube.com/shorts/..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                         </div>
-
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="text-[11px] text-zinc-400 block mb-1">Duration / Tag</label>
@@ -562,24 +523,20 @@
                                 <input type="text" id="cms-vid-tools" placeholder="Premiere Pro, Sony ZV-E10" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                             </div>
                         </div>
-
                         <div>
                             <label class="text-[11px] text-zinc-400 block mb-1">Short Description</label>
                             <textarea id="cms-vid-desc" rows="2" placeholder="Describe the shoot, lighting, or editing style..." class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white"></textarea>
                         </div>
-
                         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 cursor-pointer select-none">
                             <input type="checkbox" id="cms-vid-onhome" class="w-4 h-4 accent-amber-500 rounded">
                             <span class="text-xs font-semibold text-zinc-200">Feature on Home Page (<code class="text-amber-400">index.html</code>)</span>
                         </label>
-
                         <button type="submit" id="btn-publish-video" class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20">
                             <i class="fa-solid fa-cloud-arrow-up"></i> Publish Video to Website
                         </button>
                     </form>
                 </div>
 
-                <!-- 2. ADD / EDIT PHOTO ALBUM FORM -->
                 <div id="album-form-card" class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-3">
@@ -598,12 +555,10 @@
 
                     <form onsubmit="submitAlbumForm(event)" class="space-y-4">
                         <input type="hidden" id="cms-alb-edit-id" value="">
-
                         <div>
                             <label class="text-[11px] text-zinc-400 block mb-1">Album Title *</label>
                             <input type="text" id="cms-alb-title" required placeholder="e.g. Mirissa Sunset — Street & Portrait" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                         </div>
-
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="text-[11px] text-zinc-400 block mb-1">Album Category</label>
@@ -618,34 +573,26 @@
                                 <input type="text" id="cms-alb-location" placeholder="e.g. Galle Fort • Sigma 18-50mm" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                             </div>
                         </div>
-
                         <div>
                             <label class="text-[11px] text-zinc-400 block mb-1">Album Description</label>
                             <input type="text" id="cms-alb-desc" placeholder="Brief story behind this photo collection..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white">
                         </div>
-
                         <div>
                             <label class="text-[11px] text-zinc-400 block mb-1">Google Drive Photo Links * <span class="text-amber-400">(Comma or new line separated)</span></label>
                             <textarea id="cms-alb-links" rows="3" required placeholder="https://drive.google.com/file/d/..., https://drive.google.com/file/d/..." class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white font-mono"></textarea>
                         </div>
-
                         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 cursor-pointer select-none">
                             <input type="checkbox" id="cms-alb-onhome" checked class="w-4 h-4 accent-emerald-500 rounded">
                             <span class="text-xs font-semibold text-zinc-200">Show on Home Page (<code class="text-emerald-400">index.html</code>)</span>
                         </label>
-
                         <button type="submit" id="btn-publish-album" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20">
                             <i class="fa-solid fa-folder-plus"></i> Publish Photo Album to Website
                         </button>
                     </form>
                 </div>
-
             </div>
 
-            <!-- CATEGORIZED VIDEOS & PHOTO ALBUMS MANAGER -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4">
-                
-                <!-- 1. VIDEOS ORGANIZED BY SECTION & CATEGORY -->
                 <div class="glass-card rounded-2xl p-6 space-y-4">
                     <div class="flex items-center justify-between">
                         <h3 class="font-display font-bold text-base text-white">
@@ -653,7 +600,6 @@
                         </h3>
                         <span id="cms-vid-count" class="text-xs px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300">0</span>
                     </div>
-
                     <div class="flex flex-wrap gap-1.5 border-b border-zinc-800 pb-3">
                         <button onclick="setCMSVideoFilter('all', this)" class="vid-cat-btn px-3 py-1.5 rounded-lg bg-amber-500 text-zinc-950 font-bold text-[11px]">All</button>
                         <button onclick="setCMSVideoFilter('home', this)" class="vid-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-amber-400 hover:text-white text-[11px]"><i class="fa-solid fa-house mr-1"></i>Home Featured</button>
@@ -661,13 +607,11 @@
                         <button onclick="setCMSVideoFilter('reels', this)" class="vid-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]">Reels</button>
                         <button onclick="setCMSVideoFilter('bts', this)" class="vid-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]">BTS</button>
                     </div>
-
                     <div id="cms-videos-list" class="space-y-4 max-h-[540px] overflow-y-auto pr-1">
                         <p class="text-xs text-zinc-500 text-center py-6">Loading videos from Google Sheet...</p>
                     </div>
                 </div>
 
-                <!-- 2. PHOTO ALBUMS ORGANIZED BY CATEGORY -->
                 <div class="glass-card rounded-2xl p-6 space-y-4">
                     <div class="flex items-center justify-between">
                         <h3 class="font-display font-bold text-base text-white">
@@ -675,7 +619,6 @@
                         </h3>
                         <span id="cms-alb-count" class="text-xs px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300">0</span>
                     </div>
-
                     <div class="flex flex-wrap gap-1.5 border-b border-zinc-800 pb-3">
                         <button onclick="setCMSAlbumFilter('all', this)" class="alb-cat-btn px-3 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 font-bold text-[11px]">All</button>
                         <button onclick="setCMSAlbumFilter('home', this)" class="alb-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-emerald-400 hover:text-white text-[11px]"><i class="fa-solid fa-house mr-1"></i>Home Featured</button>
@@ -683,19 +626,14 @@
                         <button onclick="setCMSAlbumFilter('events', this)" class="alb-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]">Events</button>
                         <button onclick="setCMSAlbumFilter('night', this)" class="alb-cat-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white text-[11px]">Night</button>
                     </div>
-
                     <div id="cms-albums-list" class="space-y-4 max-h-[540px] overflow-y-auto pr-1">
                         <p class="text-xs text-zinc-500 text-center py-6">Loading albums from Google Sheet...</p>
                     </div>
                 </div>
-
             </div>
-
         </div>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 3: SITE & VISIBILITY SETTINGS (HIDE/PUBLIC PAGES + HOME SETTINGS) -->
-        <!-- ===================================================================== -->
+        <!-- TAB 3: SITE & VISIBILITY SETTINGS -->
         <div id="tab-home-settings" class="hidden max-w-4xl mx-auto px-4 py-8 space-y-8">
             <div class="border-b border-zinc-800 pb-5">
                 <span class="text-xs font-bold uppercase tracking-widest text-amber-400">No-Code Site Control</span>
@@ -709,7 +647,7 @@
                 <div class="space-y-4">
                     <div>
                         <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">1. Sub-Pages Visibility (Hide While Updating Content)</h3>
-                        <p class="text-[11px] text-zinc-400 mt-1">Uncheck any page to hide its tabs from visitors (shows "Updating Content" screen). Use <strong class="text-amber-400">Preview Page</strong> to inspect it yourself before making it Public.</p>
+                        <p class="text-[11px] text-zinc-400 mt-1">Uncheck any page to hide its tabs from visitors. Use <strong class="text-amber-400">Preview Page</strong> to inspect it yourself before making it Public.</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -767,7 +705,7 @@
                     </div>
                 </div>
 
-                <!-- 1B. CUSTOM CATEGORIES FOR VIDEOS & PHOTO ALBUMS -->
+                <!-- 1B. CUSTOM CATEGORIES -->
                 <div class="space-y-4 pt-4 border-t border-zinc-800">
                     <div>
                         <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">1B. Custom Categories (Videos & Photo Albums)</h3>
@@ -871,6 +809,34 @@
                     </div>
                 </div>
 
+                <!-- 6. Happy New Year 2027 Animation Toggle -->
+                <div class="space-y-4 pt-4 border-t border-zinc-800">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">6. Happy New Year 2027 Animation</h3>
+                            <p class="text-[11px] text-zinc-400 mt-0.5">Show animated fireworks &amp; "Happy New Year 2027" wish modal on the website.</p>
+                        </div>
+                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer shrink-0">
+                            <input type="checkbox" id="set-ny-enabled" class="w-4 h-4 accent-amber-500 rounded">
+                            <span>Enable 2027 Wish</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 7. Snowfall Effect Toggle -->
+                <div class="space-y-4 pt-4 border-t border-zinc-800">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">7. Snowfall Effect</h3>
+                            <p class="text-[11px] text-zinc-400 mt-0.5">Show or hide the falling snow animation across the website.</p>
+                        </div>
+                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer shrink-0">
+                            <input type="checkbox" id="set-snow-enabled" checked class="w-4 h-4 accent-amber-500 rounded">
+                            <span>Enable Snowfall</span>
+                        </label>
+                    </div>
+                </div>
+
                 <button type="submit" id="btn-save-home-settings" class="w-full py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20">
                     <i class="fa-solid fa-floppy-disk"></i> Save All Site & Visibility Settings
                 </button>
@@ -880,17 +846,11 @@
     </div>
 
     <script>
-        // ==========================================
-        // 1. SETTINGS (LOGO, PASSWORD, QR & GOOGLE SHEET)
-        // ==========================================
         const ADMIN_PASSWORD = "coa2026";
         const LOGO_DRIVE_LINK = "cr logo.png";
         const WEBSITE_QR_URL = "https://yasmithgee.github.io/Yasmith_-Geesara/";
         const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzBMOI1Dkogo5JsAUxfXWPgOGEC8bjfghFYXIlGfJMujwRKkeumpoLneAQWVj33uZQq/exec";
 
-        // ==========================================
-        // CUSTOM CATEGORIES STATE (VIDEOS & PHOTO ALBUMS)
-        // ==========================================
         let customVideoCategories = ["Commercial & Ads", "Weddings & Events", "Motion & Design"];
         let customAlbumCategories = ["Street & Architecture", "Events & Portraits", "Night & Moody"];
 
@@ -987,9 +947,6 @@
             renderAdminCategoryTags();
         }
 
-        // ==========================================
-        // DEFAULT INDEX.HTML VIDEOS & PHOTO ALBUMS (For One-Click Import into CMS)
-        // ==========================================
         const INDEX_DEFAULT_VIDEOS = [
             {
                 section: "edits",
@@ -1121,30 +1078,24 @@
                 ]);
 
                 const tasks = [];
-
                 INDEX_DEFAULT_VIDEOS.forEach(v => {
                     if (!existingTitles.has(v.title.trim().toLowerCase())) {
-                        tasks.push(
-                            fetch(GOOGLE_SHEET_WEB_APP_URL, {
-                                method: "POST",
-                                mode: "no-cors",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({ action: "add_video", ...v })
-                            })
-                        );
+                        tasks.push(fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                            method: "POST",
+                            mode: "no-cors",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ action: "add_video", ...v })
+                        }));
                     }
                 });
-
                 INDEX_DEFAULT_ALBUMS.forEach(a => {
                     if (!existingTitles.has(a.title.trim().toLowerCase())) {
-                        tasks.push(
-                            fetch(GOOGLE_SHEET_WEB_APP_URL, {
-                                method: "POST",
-                                mode: "no-cors",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({ action: "add_album", ...a })
-                            })
-                        );
+                        tasks.push(fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                            method: "POST",
+                            mode: "no-cors",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ action: "add_album", ...a })
+                        }));
                     }
                 });
 
@@ -1235,9 +1186,7 @@
             }
         }
 
-        // =====================================================================
-        // PART A: BILLING, QUOTATION & E-RECEIPT LOGIC
-        // =====================================================================
+        // BILLING LOGIC
         let currentDocType = 'QUOTATION';
         let items = [
             { desc: "Full Event / Commercial Videography (Sony ZV-E10 4K)", qty: 1, price: 25000 },
@@ -1249,20 +1198,16 @@
         function getNextDocNumber(records = []) {
             const currentYear = new Date().getFullYear();
             let maxNum = 0;
-
             if (Array.isArray(records)) {
                 records.forEach(r => {
                     const docStr = String(r.docNo || "");
                     const match = docStr.match(/(\d+)\s*$/);
                     if (match) {
                         const n = parseInt(match[1], 10);
-                        if (!isNaN(n) && n > maxNum) {
-                            maxNum = n;
-                        }
+                        if (!isNaN(n) && n > maxNum) maxNum = n;
                     }
                 });
             }
-
             const nextSeq = String(maxNum + 1).padStart(3, '0');
             return `COA-${currentYear}-${nextSeq}`;
         }
@@ -1446,7 +1391,6 @@
             document.getElementById('prev-advance').textContent = formatLKR(t.advance);
             document.getElementById('prev-balance').textContent = formatLKR(t.balance);
 
-            // Sync E-Receipt Preview
             document.getElementById('er-client-name').textContent = clientVal;
             document.getElementById('er-client-phone').textContent = phoneVal;
             document.getElementById('er-date').textContent = dateVal;
@@ -1474,10 +1418,8 @@
                 window.print();
                 return;
             }
-
             renderReceiptQR();
             await new Promise(resolve => setTimeout(resolve, 180));
-
             const prevWidth = receiptEl.style.width;
             const prevMaxWidth = receiptEl.style.maxWidth;
             receiptEl.style.width = '360px';
@@ -1598,11 +1540,8 @@
             };
 
             const existingIndex = records.findIndex(r => r.docNo === docNo);
-            if (existingIndex > -1) {
-                records[existingIndex] = newRecord;
-            } else {
-                records.unshift(newRecord);
-            }
+            if (existingIndex > -1) records[existingIndex] = newRecord;
+            else records.unshift(newRecord);
             localStorage.setItem('coa_billing_records', JSON.stringify(records));
             renderRecordsTable();
 
@@ -1613,9 +1552,7 @@
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(newRecord)
                 });
-                if (!triggerPrint) {
-                    alert("✅ Saved to Google Sheet & Local Log!");
-                }
+                if (!triggerPrint) alert("✅ Saved to Google Sheet & Local Log!");
             } catch (err) {
                 console.error(err);
                 alert("⚠️ Saved locally, check internet connection.");
@@ -1627,11 +1564,8 @@
             btnPdf.disabled = false;
 
             if (triggerPrint) {
-                if (currentDocType === 'E-RECEIPT') {
-                    await downloadCustomReceiptPDF(docNo);
-                } else {
-                    setTimeout(() => window.print(), 300);
-                }
+                if (currentDocType === 'E-RECEIPT') await downloadCustomReceiptPDF(docNo);
+                else setTimeout(() => window.print(), 300);
             }
         }
 
@@ -1647,11 +1581,8 @@
             document.getElementById('project-title').value = r.projectTitle;
             document.getElementById('doc-discount').value = r.discount || 0;
             if (r.notes) document.getElementById('doc-notes').value = r.notes;
-            if (r.rawItems && r.rawItems.length > 0) {
-                items = JSON.parse(JSON.stringify(r.rawItems));
-            } else {
-                items = parseServicesStringToItems(r.services, r.subtotal);
-            }
+            if (r.rawItems && r.rawItems.length > 0) items = JSON.parse(JSON.stringify(r.rawItems));
+            else items = parseServicesStringToItems(r.services, r.subtotal);
 
             setDocType(r.type || 'QUOTATION');
             document.getElementById('doc-advance').value = r.paid || 0;
@@ -1660,11 +1591,8 @@
             updatePreview(false);
 
             if (autoDownloadPdf) {
-                if ((r.type || 'QUOTATION') === 'E-RECEIPT') {
-                    setTimeout(() => downloadCustomReceiptPDF(r.docNo), 250);
-                } else {
-                    setTimeout(() => window.print(), 250);
-                }
+                if ((r.type || 'QUOTATION') === 'E-RECEIPT') setTimeout(() => downloadCustomReceiptPDF(r.docNo), 250);
+                else setTimeout(() => window.print(), 250);
             } else {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -1681,9 +1609,7 @@
             }
 
             records.forEach((r, idx) => {
-                const badgeClass = r.type === 'QUOTATION' 
-                    ? 'bg-amber-500/15 text-amber-400' 
-                    : 'bg-emerald-500/15 text-emerald-400';
+                const badgeClass = r.type === 'QUOTATION' ? 'bg-amber-500/15 text-amber-400' : 'bg-emerald-500/15 text-emerald-400';
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td class="py-3 px-3">${r.date}</td>
@@ -1721,10 +1647,7 @@
 
         function exportRecordsToExcel() {
             const records = JSON.parse(localStorage.getItem('coa_billing_records') || '[]');
-            if (records.length === 0) {
-                alert("No records to export yet!");
-                return;
-            }
+            if (records.length === 0) return alert("No records to export yet!");
             const headers = ["Date", "Document No", "Type", "Client Name", "Client Phone", "Project Title", "Services & Prices", "Subtotal (LKR)", "Discount (LKR)", "Total Amount (LKR)", "Paid Amount (LKR)", "Balance Due (LKR)"];
             const csvRows = [headers.join(",")];
             records.forEach(r => {
@@ -1747,17 +1670,13 @@
             document.body.removeChild(link);
         }
 
-        // =====================================================================
-        // PART B: WEBSITE CMS (CATEGORIZED ADD / EDIT / HOME / HIDE / DELETE)
-        // =====================================================================
+        // CMS LOGIC
         let cachedCMSVideos = [];
         let cachedCMSAlbums = [];
         let currentCMSVideoFilter = 'all';
         let currentCMSAlbumFilter = 'all';
 
-        function updateVideoCategories() {
-            syncCategoryDropdowns();
-        }
+        function updateVideoCategories() { syncCategoryDropdowns(); }
 
         function startEditVideo(id) {
             const vid = cachedCMSVideos.find(v => String(v.id) === String(id));
@@ -1968,11 +1887,8 @@
         function renderCMSVideos() {
             const container = document.getElementById('cms-videos-list');
             let filtered = cachedCMSVideos;
-            if (currentCMSVideoFilter === 'home') {
-                filtered = cachedCMSVideos.filter(v => v.onHome === 'yes');
-            } else if (currentCMSVideoFilter !== 'all') {
-                filtered = cachedCMSVideos.filter(v => v.section === currentCMSVideoFilter);
-            }
+            if (currentCMSVideoFilter === 'home') filtered = cachedCMSVideos.filter(v => v.onHome === 'yes');
+            else if (currentCMSVideoFilter !== 'all') filtered = cachedCMSVideos.filter(v => v.section === currentCMSVideoFilter);
             
             document.getElementById('cms-vid-count').textContent = filtered.length;
 
@@ -1990,9 +1906,7 @@
 
             let html = '';
             Object.keys(grouped).forEach(groupTitle => {
-                html += `<div class="space-y-2">
-                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-amber-400/90 px-1">${groupTitle} (${grouped[groupTitle].length})</h4>`;
-                
+                html += `<div class="space-y-2"><h4 class="text-[10px] font-bold uppercase tracking-widest text-amber-400/90 px-1">${groupTitle} (${grouped[groupTitle].length})</h4>`;
                 grouped[groupTitle].forEach(v => {
                     const isHidden = v.status === 'hidden';
                     const isOnHome = v.onHome === 'yes';
@@ -2034,11 +1948,8 @@
         function renderCMSAlbums() {
             const container = document.getElementById('cms-albums-list');
             let filtered = cachedCMSAlbums;
-            if (currentCMSAlbumFilter === 'home') {
-                filtered = cachedCMSAlbums.filter(a => a.onHome === 'yes');
-            } else if (currentCMSAlbumFilter !== 'all') {
-                filtered = cachedCMSAlbums.filter(a => slugifyCategory(a.category || a.categoryLabel).includes(currentCMSAlbumFilter));
-            }
+            if (currentCMSAlbumFilter === 'home') filtered = cachedCMSAlbums.filter(a => a.onHome === 'yes');
+            else if (currentCMSAlbumFilter !== 'all') filtered = cachedCMSAlbums.filter(a => slugifyCategory(a.category || a.categoryLabel).includes(currentCMSAlbumFilter));
 
             document.getElementById('cms-alb-count').textContent = filtered.length;
 
@@ -2056,9 +1967,7 @@
 
             let html = '';
             Object.keys(grouped).forEach(groupTitle => {
-                html += `<div class="space-y-2">
-                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-emerald-400/90 px-1">${groupTitle} (${grouped[groupTitle].length})</h4>`;
-                
+                html += `<div class="space-y-2"><h4 class="text-[10px] font-bold uppercase tracking-widest text-emerald-400/90 px-1">${groupTitle} (${grouped[groupTitle].length})</h4>`;
                 grouped[groupTitle].forEach(a => {
                     const isHidden = a.status === 'hidden';
                     const isOnHome = a.onHome === 'yes';
@@ -2145,9 +2054,7 @@
             }
         }
 
-        // =====================================================================
-        // PART C: SITE & VISIBILITY SETTINGS EDITOR
-        // =====================================================================
+        // SITE & VISIBILITY SETTINGS LOGIC
         function updateVisibilityLabels() {
             const items = [
                 { chk: 'set-pub-edits', lbl: 'lbl-status-edits' },
@@ -2197,6 +2104,8 @@
             if (s.promoImg) document.getElementById('set-promo-img').value = s.promoImg;
             if (s.promoTitle) document.getElementById('set-promo-title').value = s.promoTitle;
             if (s.promoSubtitle) document.getElementById('set-promo-subtitle').value = s.promoSubtitle;
+            if (s.ny2027Enabled !== undefined) document.getElementById('set-ny-enabled').checked = (s.ny2027Enabled === 'true');
+            if (s.snowEnabled !== undefined) document.getElementById('set-snow-enabled').checked = (s.snowEnabled !== 'false');
         }
 
         async function saveHomeSettingsForm(e) {
@@ -2223,7 +2132,9 @@
                 promoEnabled: document.getElementById('set-promo-enabled').checked ? "true" : "false",
                 promoImg: document.getElementById('set-promo-img').value.trim(),
                 promoTitle: document.getElementById('set-promo-title').value.trim(),
-                promoSubtitle: document.getElementById('set-promo-subtitle').value.trim()
+                promoSubtitle: document.getElementById('set-promo-subtitle').value.trim(),
+                ny2027Enabled: document.getElementById('set-ny-enabled').checked ? "true" : "false",
+                snowEnabled: document.getElementById('set-snow-enabled').checked ? "true" : "false"
             };
 
             try {
@@ -2242,7 +2153,6 @@
             }
         }
 
-        // Initialize on load
         renderAdminCategoryTags();
         renderItemInputs();
         updatePreview(false);
